@@ -16,9 +16,6 @@
       <header>
         <div class="title-row">
           <h1>aFISHk</h1>
-          <button id="theme-cycle" type="button" aria-label="Next theme" title="Next theme">
-            <span class="colour-wheel" aria-hidden="true"></span>
-          </button>
         </div>
         <div class="tagline">
           <span>At the water’s edge.</span>
@@ -26,7 +23,7 @@
         </div>
       </header>
       <form class="sign-in" method="post" action="/login">
-        <label for="password">Browser password</label>
+        <label for="password">Fishing Token</label>
         <input id="password" type="password" name="password" autocomplete="current-password" required>
         {{if .}}<p role="alert">{{.}}</p>{{end}}
         <button type="submit">Sign in</button>
