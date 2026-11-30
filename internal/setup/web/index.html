@@ -78,6 +78,13 @@
                 <option value="proxy">My external HTTPS proxy</option>
                 <option value="builtin">My certificate and key files</option>
               </select></label>
+            <div id="proxy-options" hidden>
+              <label>Trusted proxy CIDRs <input id="trusted_proxies" value="0.0.0.0/0"></label>
+              <p>
+                Separate networks with commas. The default trusts client IP headers from any IPv4
+                peer. Enter your proxy’s CIDR to restrict trust, or leave blank to ignore headers.
+              </p>
+            </div>
             <label>Certificate PEM path <input id="cert"></label><label>Private key PEM path <input
                 id="key"
               ></label>
@@ -92,8 +99,7 @@
       <section id="complete" hidden>
         <h2>Ready to connect</h2>
         <p>
-          Save this password in your password manager. Use any username when the phone browser asks
-          you to sign in.
+          Save this password in your password manager. Enter it when aFISHk asks you to sign in.
         </p><label>Browser password <input id="token" readonly type="password"></label><button
           id="reveal"
           type="button"
