@@ -15,6 +15,7 @@ import (
 	"net/http"
 	"net/netip"
 	"os"
+	"path"
 	"path/filepath"
 	"strings"
 	"time"
@@ -175,8 +176,10 @@ func (s *Server) protect(next http.Handler) http.Handler {
 			http.Error(w, "Unexpected host", http.StatusForbidden)
 			return
 		}
-		health := r.URL.Path == "/health" && (r.Method == "GET" || r.Method == "HEAD")
-		if s.Config.TokenFile != "" && !health {
+		themeCSS, _ := path.Match("/themes/*.css", r.URL.Path)
+		publicAsset := r.URL.Path == "/health" || r.URL.Path == "/style.css" || r.URL.Path == "/themes.js" || themeCSS
+		publicRead := publicAsset && (r.Method == "GET" || r.Method == "HEAD")
+		if s.Config.TokenFile != "" && !publicRead {
 			if !s.authenticate(w, r, origin) {
 				return
 			}

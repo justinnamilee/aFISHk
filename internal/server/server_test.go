@@ -34,6 +34,14 @@ func TestProtectAllRoutesAndCSRF(t *testing.T) {
 		t.Fatal(err)
 	}
 	h := s.Handler()
+	for _, asset := range []string{"/style.css", "/themes.js", "/themes/classic.css", "/themes/dark-mode.css"} {
+		r := httptest.NewRequest("GET", "http://127.0.0.1:8787"+asset, nil)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		if w.Code != http.StatusOK || w.Body.Len() == 0 {
+			t.Fatalf("signed-out theme asset %s: %d", asset, w.Code)
+		}
+	}
 	for _, path := range []string{"/app.js", "/api/status", "/api/screenshot.png", "/api/fish", "/api/lure", "/api/audio/offer", "/api/audio/stop"} {
 		method := "GET"
 		if path == "/api/lure" || path == "/api/fish" || path == "/api/audio/offer" || path == "/api/audio/stop" {

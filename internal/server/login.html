@@ -1,18 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0e2026" />
     <title>Sign in to aFISHk</title>
+    <link rel="stylesheet" href="/themes/classic.css" />
+    <link id="theme-palette" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/themes.js" defer></script>
   </head>
+
   <body>
     <main>
-      <h1>aFISHk</h1>
-      <form method="post" action="/login">
-        <label>Browser password <input type="password" name="password" autocomplete="current-password" required autofocus></label>
-        <button>Sign in</button>
+      <header>
+        <div class="title-row">
+          <h1>aFISHk</h1>
+          <button id="theme-cycle" type="button" aria-label="Next theme" title="Next theme">
+            <span class="colour-wheel" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="tagline">
+          <span>At the water’s edge.</span>
+          <span class="waterline" aria-hidden="true"></span>
+        </div>
+      </header>
+      <form class="sign-in" method="post" action="/login">
+        <label for="password">Browser password</label>
+        <input id="password" type="password" name="password" autocomplete="current-password" required>
+        {{if .}}<p role="alert">{{.}}</p>{{end}}
+        <button type="submit">Sign in</button>
       </form>
-      <p role="status">{{.}}</p>
     </main>
   </body>
 </html>
