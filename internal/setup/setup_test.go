@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -158,7 +159,7 @@ func TestOverwriteAndRotateToken(t *testing.T) {
 		t.Fatal(err)
 	}
 	c.GameClass = "steam_app_1"
-	if saved != c || !bytes.Equal(token, read(c.TokenFile)) {
+	if !reflect.DeepEqual(saved, c) || !bytes.Equal(token, read(c.TokenFile)) {
 		t.Fatal("overwrite changed settings beyond the updated game class")
 	}
 	original = read(path)

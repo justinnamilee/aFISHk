@@ -238,3 +238,38 @@ footer {
   line-height: 1.7;
   text-align: center;
 }
+.sign-in {
+  display: grid;
+  gap: 12px;
+  padding: clamp(16px, 4vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.sign-in label {
+  font-weight: 600;
+}
+.sign-in input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+}
+.sign-in input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.sign-in button {
+  font-weight: 600;
+  border-color: var(--fish-border);
+  background: linear-gradient(145deg, var(--fish-start), var(--fish-end));
+}
+.sign-in [role="alert"] {
+  margin: 0;
+  color: var(--error);
+}

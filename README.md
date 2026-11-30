@@ -23,7 +23,7 @@ separately to manage your character or the desktop.
 
 **Windows 11 on an Intel/AMD x64 PC.** Run WoW and aFISHk as the same normal user;
 **do not use “Run as administrator.”** Use WoW in windowed or borderless mode for
-screenshots.  Windows ARM builds are not provided.
+screenshots. Windows ARM builds are not provided.
 
 Audio captures the **Windows default playback device**, including other desktop
 sound. After changing playback devices, stop listening and start listening again.
@@ -52,7 +52,7 @@ required on linux as well).
 6. Configure your fishing and lure keys (lure is optional), and save settings.
 7. Copy the generated browser password, then click **Finish setup**. The companion
    starts. Scan the QR code or open the displayed address on your phone, then sign
-   in with any username and that password.
+   in with that password.
 
 The installer does not open firewall ports or install FishFry. Windows may warn
 about an unsigned installer; **only install downloads you trust from this project's
@@ -129,7 +129,7 @@ Both linux installation methods use the same browser setup:
 3. Configure your fishing and lure keys (lure is optional), and save settings.
 4. Copy the generated browser password, then click **Finish setup**. The companion
    starts. Scan the QR code or open the displayed address on your phone, then sign
-   in with any username and that password.
+   in with that password.
 
 Alternatively, terminal setup is available with `afishk inspect` followed
 by `afishk setup`.
@@ -178,6 +178,8 @@ input daemon with `sudo systemctl disable --now "afishk-input-$(id -u).service"`
 
 ## Connection and everyday use
 
+### First-run
+
 In browser setup, click **Record fishing key** and press your in-game binding, or
 type it (for example, `Ctrl+Shift+4`). Letters, digits, F1–F12, punctuation,
 navigation and numpad keys are supported. Existing configurations use **F**.
@@ -196,6 +198,12 @@ LAN/VPN clients:
 | TCP | `8787` | Web page, controls, screenshots and audio negotiation |
 | UDP | `49160–49180` | WebRTC audio |
 
+
+### Signin
+
+The signin page keeps a cache of login attempts, 3 bad login attempts will lockout
+an IP for 15 minutes. If you restart the service this cache will be cleared.
+
 ### Re-run setup
 
 Setup keeps your existing configuration until you choose to save. It starts
@@ -211,7 +219,7 @@ Both setup modes show a QR code for the control page. Use the browser password
 when your phone prompts you to sign in.
 
 To generate a new browser password, run `afishk setup --rotate-token` (use
-`.\afishk.exe` on Windows), then restart aFISHk. Retrieve the new password from the
+`.\afishk.exe` on Windows). Existing sessions require a fresh sign-in immediately. Retrieve the new password from the
 configured token file.
 
 ### Browser setup tips
@@ -228,10 +236,13 @@ Audio defaults to the same LAN IP. Change its UDP port range only in
 `config.json` using `udp_min` and `udp_max`, then restart aFISHk.
 Your phone needs a direct UDP route for audio even when the web page uses an HTTP reverse proxy.
 
-Open your configured browser URL. Sign in with **any username** and your generated
-token as password. Tap **Listen to desktop**; if autoplay is blocked, tap Play in the
+Open your configured browser URL. Tap **Listen to desktop**; if autoplay is blocked, tap Play in the
 audio player. Keep the page in the foreground. Tap the fishing button to cast,
 listen for a bite, then tap to reel.
+
+If you're using a VPN and you NAT or otherwise change the Desktop's IP on that VPN, (i.e. LAN -> 10.6.6.34,
+VPN -> 172.16.32.32) then you need to use the VPN IP in the audio setup and configure your firewall rules
+accordingly.
 
 ### Themes
 
@@ -263,10 +274,12 @@ the user service, set `YDOTOOL_SOCKET=/run/afishk-input-$(id -u)/socket`, and ru
 ## Advanced configuration
 
 The browser wizard supports plain HTTP on a trusted LAN/VPN, built-in HTTPS with
-your own PEM certificate/key files, or an external HTTPS proxy. **Basic
-authentication alone does not encrypt HTTP.** For a proxy, bind the app to
-loopback/lan and preserve Host, Origin, Authorization and X-CSRF-Token headers.
-Forwarded headers are not trusted. UDP media still needs its **direct** route.
+your own PEM certificate/key files, or an external HTTPS proxy. Use plain HTTP only on a trusted LAN/VPN. For a proxy, bind the app to
+loopback/lan and preserve Host, Origin, Cookie and X-CSRF-Token headers.
+In the advanced external HTTPS proxy settings, set `trusted_proxies` to the CIDRs of
+your proxies. The default `["0.0.0.0/0"]` trusts every IPv4 peer for
+`X-Forwarded-For` lockout tracking. Configure the edge proxy to replace incoming
+client-supplied headers. An empty list uses the direct peer address. UDP media still needs its **direct** route.
 Certificate issuance and renewal are your responsibility; restart after replacing
 certificate files.
 

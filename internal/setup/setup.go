@@ -148,7 +148,7 @@ func Run(in io.Reader, out io.Writer, path string, overwrite bool) error {
 	if _, err = Save(c, path, overwrite); err != nil {
 		return err
 	}
-	_, err = fmt.Fprintf(out, "Saved %s\nToken: %s (use as the browser Basic auth password; any username).\nOpen %s. Allow TCP %s and UDP %d–%d from trusted clients.\nValidate: afishk --config %q --check\nThen follow the platform startup instructions in README\n", path, c.TokenFile, c.PublicOrigin, port, c.UDPMin, c.UDPMax, path)
+	_, err = fmt.Fprintf(out, "Saved %s\nToken: %s (use as the browser sign-in password).\nOpen %s. Allow TCP %s and UDP %d–%d from trusted clients.\nValidate: afishk --config %q --check\nThen follow the platform startup instructions in README\n", path, c.TokenFile, c.PublicOrigin, port, c.UDPMin, c.UDPMax, path)
 	if err != nil {
 		return err
 	}

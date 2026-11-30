@@ -53,6 +53,10 @@ for (const button of document.querySelectorAll('[data-record]')) {
     field.focus();
   });
 }
+function updateProxyOptions() {
+  $('proxy-options').hidden = $('tls').value !== 'proxy';
+}
+$('tls').addEventListener('change', updateProxyOptions);
 $('ip').addEventListener('change', addressChanged);
 $('port').addEventListener('change', addressChanged);
 $('detect').addEventListener('click', async () => {
@@ -91,6 +95,7 @@ $('settings').addEventListener('submit', async (event) => {
       audio_ip: $('audio_ip').value,
       pulse_source: $('pulse_source').value,
       tls: $('tls').value,
+      trusted_proxies: $('trusted_proxies').value.split(',').map((s) => s.trim()).filter(Boolean),
       cert: $('cert').value,
       key: $('key').value,
     });
@@ -149,6 +154,9 @@ $('finish').addEventListener('click', async () => {
     if (data.overwrite) {
       const settings = data.settings;
       if (settings) {
+        if (Array.isArray(settings.trusted_proxies)) {
+          $('trusted_proxies').value = settings.trusted_proxies.join(', ');
+        }
         const split = settings.listen.lastIndexOf(':');
         $('ip').value = settings.listen.slice(0, split);
         $('port').value = settings.listen.slice(split + 1);
@@ -161,6 +169,7 @@ $('finish').addEventListener('click', async () => {
         'Saving replaces your current configuration and keeps your browser password.';
       $('save').textContent = 'Overwrite configuration';
     }
+    updateProxyOptions();
     $('pulse_source').value = data.pulse_source;
     $('pulse_label').hidden = platform !== 'linux';
   } catch (err) {

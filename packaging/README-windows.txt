@@ -3,7 +3,7 @@ aFISHk @VERSION@ for Windows 11 (Intel/AMD x64)
 Open aFISHk from the Start Menu. On first run, its local browser wizard helps
 you identify the focused WoW window, choose your LAN/VPN address and save a
 random browser password. Click Finish setup to start the companion.
-Scan the QR code or use the displayed address on your phone; any username works with that password.
+Scan the QR code or use the displayed address on your phone; sign in with that password.
 
 You provide FishFry Forever (manual cast/reel bound to your fishing key, default F), VPN, DNS and firewall
 rules. No AutoIt, developer tools or separate FFmpeg installation is needed.
@@ -11,14 +11,14 @@ Run WoW and aFISHk as your normal signed-in user, not as administrator.
 Keep WoW focused and the desktop unlocked. Windowed/borderless mode is recommended.
 Audio includes all sound on the Windows default playback device.
 Default ports: TCP 8787 and UDP 49160-49180, restricted to your trusted LAN/VPN.
-Plain HTTP Basic authentication is suitable only inside a trusted LAN/VPN.
+Plain HTTP is suitable only inside a trusted LAN/VPN.
 
 Start Menu has aFISHk, Stop aFISHk, Settings folder and Logs folder shortcuts.
 The installer offers optional start at sign-in, off by default. Rerun it to change
 that setting. Upgrades stop the running copy and preserve your configuration.
 Choose Re-run browser setup after updating to edit your settings and keep your
 password. After setup, open aFISHk from Start. For a password-only change, run
-.\afishk.exe setup --rotate-token from the install folder and restart aFISHk.
+.\afishk.exe setup --rotate-token from the install folder and sign in again.
 Read the new password from the token file.
 Uninstall removes the program and shortcuts, but preserves your user data.
 

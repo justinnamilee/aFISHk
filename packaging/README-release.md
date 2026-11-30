@@ -28,8 +28,8 @@ never starts aFISHk and never overwrites configuration or tokens.
 The local browser wizard identifies WoW after you focus it and generates your
 browser password. Click Finish setup before starting the service. The sample `config.example.json` is a reference with placeholders;
 `setup` creates your private config and token in `~/.config/afishk/` (or XDG config).
-Open the configured browser origin; use any username and the token file contents
-as the password. Plain HTTP Basic authentication is only appropriate on a trusted
+Open the configured browser origin; use the token file contents
+as the password. Plain HTTP is only appropriate on a trusted
 LAN/VPN. Allow TCP 8787 and UDP 49160–49180 from trusted clients; adjust for your
 config. The installer does not configure VPN, DNS or firewall rules.
 
