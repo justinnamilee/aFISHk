@@ -70,7 +70,7 @@ func setupCommand(argv []string) error {
 		if err != nil {
 			return err
 		}
-		_, _ = fmt.Fprintf(os.Stdout, "New browser password saved to %s. Restart aFISHk to apply it.\n", path)
+		_, _ = fmt.Fprintf(os.Stdout, "New browser password saved to %s. Sign in again with the new password.\n", path)
 		return nil
 	}
 	if *web {

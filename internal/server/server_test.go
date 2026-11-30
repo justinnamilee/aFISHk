@@ -8,7 +8,9 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strconv"
 	"testing"
+	"time"
 )
 
 type fakeDesktop struct{ calls int }
@@ -32,7 +34,7 @@ func TestProtectAllRoutesAndCSRF(t *testing.T) {
 		t.Fatal(err)
 	}
 	h := s.Handler()
-	for _, path := range []string{"/", "/health", "/app.js", "/api/status", "/api/screenshot.png", "/api/fish", "/api/lure", "/api/audio/offer", "/api/audio/stop"} {
+	for _, path := range []string{"/app.js", "/api/status", "/api/screenshot.png", "/api/fish", "/api/lure", "/api/audio/offer", "/api/audio/stop"} {
 		method := "GET"
 		if path == "/api/lure" || path == "/api/fish" || path == "/api/audio/offer" || path == "/api/audio/stop" {
 			method = "POST"
@@ -56,7 +58,7 @@ func TestProtectAllRoutesAndCSRF(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			r := httptest.NewRequest("POST", "http://127.0.0.1:8787/api/fish", nil)
 			r.Host = tc.host
-			r.SetBasicAuth("fish", token)
+			r.AddCookie(&http.Cookie{Name: sessionName, Value: sessionValue(token, strconv.FormatInt(time.Now().Add(sessionTTL).Unix(), 10))})
 			r.Header.Set("X-CSRF-Token", tc.csrf)
 			r.Header.Set("Origin", tc.origin)
 			w := httptest.NewRecorder()

@@ -188,3 +188,21 @@ func TestWizardOverwritePreservesTokenAndAdvancedSettings(t *testing.T) {
 		t.Fatal("overwrite lost advanced settings or changed the password")
 	}
 }
+
+func TestProxySettings(t *testing.T) {
+	w := testWizard(t)
+	v := webSettings{Pulse: w.defaults.PulseSource, TLS: "proxy", Origin: "https://fish.example", Listen: "127.0.0.1:8787", AudioIP: "192.0.2.7"}
+	for _, tc := range []struct {
+		input []string
+		want  string
+		valid bool
+	}{
+		{nil, "0.0.0.0/0", true}, {[]string{}, "", true}, {[]string{"10.0.0.1/32"}, "10.0.0.1/32", true}, {[]string{"not-a-network"}, "", false},
+	} {
+		v.TrustedProxies = tc.input
+		c, err := w.configuration(v)
+		if (err == nil) != tc.valid || tc.valid && strings.Join(c.TrustedProxies, ",") != tc.want {
+			t.Fatalf("trusted_proxies %v: got %v, %v", tc.input, c.TrustedProxies, err)
+		}
+	}
+}

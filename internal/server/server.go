@@ -9,10 +9,11 @@ import (
 	"embed"
 	"encoding/hex"
 	"encoding/json"
-	"errors"
+
 	"io"
 	"io/fs"
 	"net/http"
+	"net/netip"
 	"os"
 	"path/filepath"
 	"strings"
@@ -39,22 +40,26 @@ type Server struct {
 	Config  config.Config
 	Desktop Desktop
 	Audio   Audio
-	token   string
+	auth    loginLimiter
+	proxies []netip.Prefix
 	csrf    string
 }
 
 func New(c config.Config, d Desktop, a Audio) (*Server, error) {
 	s := &Server{Config: c, Desktop: d, Audio: a}
 	if c.TokenFile != "" {
-		b, err := os.ReadFile(c.TokenFile)
+		if _, err := readToken(c.TokenFile); err != nil {
+			return nil, err
+		}
+	}
+	for _, cidr := range c.TrustedProxies {
+		p, err := netip.ParsePrefix(cidr)
 		if err != nil {
 			return nil, err
 		}
-		s.token = strings.TrimSpace(string(b))
-		if len(s.token) < 24 {
-			return nil, errors.New("token_file must contain at least 24 characters")
-		}
+		s.proxies = append(s.proxies, p)
 	}
+
 	nonce := make([]byte, 32)
 	if _, err := rand.Read(nonce); err != nil {
 		return nil, err
@@ -170,11 +175,9 @@ func (s *Server) protect(next http.Handler) http.Handler {
 			http.Error(w, "Unexpected host", http.StatusForbidden)
 			return
 		}
-		if s.token != "" {
-			_, pass, ok := r.BasicAuth()
-			if !ok || !equal(pass, s.token) {
-				w.Header().Set("WWW-Authenticate", `Basic realm="aFISHk"`)
-				http.Error(w, "Authentication required", http.StatusUnauthorized)
+		health := r.URL.Path == "/health" && (r.Method == "GET" || r.Method == "HEAD")
+		if s.Config.TokenFile != "" && !health {
+			if !s.authenticate(w, r, origin) {
 				return
 			}
 		}

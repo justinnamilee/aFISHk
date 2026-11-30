@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net"
+	"net/netip"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -15,24 +16,25 @@ import (
 )
 
 type Config struct {
-	LureKey                 string `json:"lure_key,omitempty"`
-	FishKey                 string `json:"fish_key"`
-	GameExecutable          string `json:"game_executable,omitempty"`
-	Listen                  string `json:"listen"`
-	PublicOrigin            string `json:"public_origin"`
-	AllowUnauthenticatedLAN bool   `json:"allow_unauthenticated_lan"`
-	TokenFile               string `json:"token_file"`
-	TLSCert                 string `json:"tls_cert"`
-	TLSKey                  string `json:"tls_key"`
-	CacheDir                string `json:"cache_dir"`
-	GameClass               string `json:"game_class"`
-	GameTitle               string `json:"game_title"`
-	Ydotool                 string `json:"ydotool"`
-	FFmpeg                  string `json:"ffmpeg"`
-	PulseSource             string `json:"pulse_source"`
-	ICEAddress              string `json:"ice_address"`
-	UDPMin                  uint16 `json:"udp_min"`
-	UDPMax                  uint16 `json:"udp_max"`
+	TrustedProxies          []string `json:"trusted_proxies"`
+	LureKey                 string   `json:"lure_key,omitempty"`
+	FishKey                 string   `json:"fish_key"`
+	GameExecutable          string   `json:"game_executable,omitempty"`
+	Listen                  string   `json:"listen"`
+	PublicOrigin            string   `json:"public_origin"`
+	AllowUnauthenticatedLAN bool     `json:"allow_unauthenticated_lan"`
+	TokenFile               string   `json:"token_file"`
+	TLSCert                 string   `json:"tls_cert"`
+	TLSKey                  string   `json:"tls_key"`
+	CacheDir                string   `json:"cache_dir"`
+	GameClass               string   `json:"game_class"`
+	GameTitle               string   `json:"game_title"`
+	Ydotool                 string   `json:"ydotool"`
+	FFmpeg                  string   `json:"ffmpeg"`
+	PulseSource             string   `json:"pulse_source"`
+	ICEAddress              string   `json:"ice_address"`
+	UDPMin                  uint16   `json:"udp_min"`
+	UDPMax                  uint16   `json:"udp_max"`
 }
 
 // Defaults returns portable defaults plus the selected platform settings.
@@ -41,7 +43,7 @@ func Defaults() (Config, error) {
 	if err != nil {
 		return Config{}, err
 	}
-	c := Config{FishKey: "F", Listen: "127.0.0.1:8787", CacheDir: filepath.Join(cache, "afishk"),
+	c := Config{TrustedProxies: []string{"0.0.0.0/0"}, FishKey: "F", Listen: "127.0.0.1:8787", CacheDir: filepath.Join(cache, "afishk"),
 		GameTitle: "World of Warcraft", UDPMin: 49160, UDPMax: 49180}
 	err = platformDefaults(&c)
 	return c, err
@@ -69,6 +71,11 @@ func Load(path string) (Config, error) {
 }
 
 func (c Config) Validate() error {
+	for _, cidr := range c.TrustedProxies {
+		if _, err := netip.ParsePrefix(cidr); err != nil {
+			return fmt.Errorf("trusted_proxies: %w", err)
+		}
+	}
 	host, port, err := net.SplitHostPort(c.Listen)
 	if err != nil {
 		return fmt.Errorf("listen: %w", err)

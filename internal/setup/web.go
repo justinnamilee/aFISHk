@@ -43,15 +43,16 @@ type webWizard struct {
 }
 
 type webSettings struct {
-	LureKey string  `json:"lure_key"`
-	FishKey *string `json:"fish_key"`
-	Listen  string  `json:"listen"`
-	Origin  string  `json:"origin"`
-	AudioIP string  `json:"audio_ip"`
-	Pulse   string  `json:"pulse_source"`
-	TLS     string  `json:"tls"`
-	Cert    string  `json:"cert"`
-	Key     string  `json:"key"`
+	TrustedProxies []string `json:"trusted_proxies"`
+	LureKey        string   `json:"lure_key"`
+	FishKey        *string  `json:"fish_key"`
+	Listen         string   `json:"listen"`
+	Origin         string   `json:"origin"`
+	AudioIP        string   `json:"audio_ip"`
+	Pulse          string   `json:"pulse_source"`
+	TLS            string   `json:"tls"`
+	Cert           string   `json:"cert"`
+	Key            string   `json:"key"`
 }
 
 // RunWeb is a temporary, loopback-only setup wizard.
@@ -119,7 +120,7 @@ func (w *webWizard) handler() http.Handler {
 		data := map[string]any{"csrf": w.csrf, "platform": runtime.GOOS, "addresses": addresses, "pulse_source": w.defaults.PulseSource, "overwrite": w.overwrite}
 		if w.overwrite {
 			c := w.defaults
-			data["settings"] = webSettings{Listen: c.Listen, Origin: c.PublicOrigin, AudioIP: c.ICEAddress, FishKey: &c.FishKey, LureKey: c.LureKey, TLS: tlsMode(c), Cert: c.TLSCert, Key: c.TLSKey}
+			data["settings"] = webSettings{TrustedProxies: c.TrustedProxies, Listen: c.Listen, Origin: c.PublicOrigin, AudioIP: c.ICEAddress, FishKey: &c.FishKey, LureKey: c.LureKey, TLS: tlsMode(c), Cert: c.TLSCert, Key: c.TLSKey}
 		}
 		respond(rw, data)
 	})
@@ -252,6 +253,9 @@ func (w *webWizard) configuration(v webSettings) (config.Config, error) {
 	switch v.TLS {
 	case "no":
 	case "proxy":
+		if v.TrustedProxies != nil {
+			c.TrustedProxies = v.TrustedProxies
+		}
 		scheme = "https"
 	case "builtin":
 		scheme = "https"
