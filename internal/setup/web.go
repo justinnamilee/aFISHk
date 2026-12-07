@@ -45,6 +45,7 @@ type webWizard struct {
 type webSettings struct {
 	TrustedProxies []string `json:"trusted_proxies"`
 	LureKey        string   `json:"lure_key"`
+	FoodKey        string   `json:"food_key"`
 	FishKey        *string  `json:"fish_key"`
 	Listen         string   `json:"listen"`
 	Origin         string   `json:"origin"`
@@ -120,7 +121,7 @@ func (w *webWizard) handler() http.Handler {
 		data := map[string]any{"csrf": w.csrf, "platform": runtime.GOOS, "addresses": addresses, "pulse_source": w.defaults.PulseSource, "overwrite": w.overwrite}
 		if w.overwrite {
 			c := w.defaults
-			data["settings"] = webSettings{TrustedProxies: c.TrustedProxies, Listen: c.Listen, Origin: c.PublicOrigin, AudioIP: c.ICEAddress, FishKey: &c.FishKey, LureKey: c.LureKey, TLS: tlsMode(c), Cert: c.TLSCert, Key: c.TLSKey}
+			data["settings"] = webSettings{TrustedProxies: c.TrustedProxies, Listen: c.Listen, Origin: c.PublicOrigin, AudioIP: c.ICEAddress, FishKey: &c.FishKey, LureKey: c.LureKey, FoodKey: c.FoodKey, TLS: tlsMode(c), Cert: c.TLSCert, Key: c.TLSKey}
 		}
 		respond(rw, data)
 	})
@@ -239,6 +240,7 @@ func (w *webWizard) handler() http.Handler {
 func (w *webWizard) configuration(v webSettings) (config.Config, error) {
 	c := w.defaults
 	c.LureKey = strings.TrimSpace(v.LureKey)
+	c.FoodKey = strings.TrimSpace(v.FoodKey)
 	if v.FishKey != nil {
 		c.FishKey = *v.FishKey
 	}
