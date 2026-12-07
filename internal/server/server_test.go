@@ -16,6 +16,7 @@ import (
 type fakeDesktop struct{ calls int }
 
 func (f *fakeDesktop) Lure(context.Context) error       { f.calls++; return nil }
+func (f *fakeDesktop) Food(context.Context) error       { f.calls++; return nil }
 func (f *fakeDesktop) Fish(context.Context) error       { f.calls++; return nil }
 func (f *fakeDesktop) Screenshot(context.Context) error { return nil }
 func TestProtectAllRoutesAndCSRF(t *testing.T) {
@@ -42,9 +43,9 @@ func TestProtectAllRoutesAndCSRF(t *testing.T) {
 			t.Fatalf("signed-out theme asset %s: %d", asset, w.Code)
 		}
 	}
-	for _, path := range []string{"/app.js", "/api/status", "/api/screenshot.png", "/api/fish", "/api/lure", "/api/audio/offer", "/api/audio/stop"} {
+	for _, path := range []string{"/app.js", "/api/status", "/api/screenshot.png", "/api/fish", "/api/lure", "/api/food", "/api/audio/offer", "/api/audio/stop"} {
 		method := "GET"
-		if path == "/api/lure" || path == "/api/fish" || path == "/api/audio/offer" || path == "/api/audio/stop" {
+		if path == "/api/food" || path == "/api/lure" || path == "/api/fish" || path == "/api/audio/offer" || path == "/api/audio/stop" {
 			method = "POST"
 		}
 		r := httptest.NewRequest(method, "http://127.0.0.1:8787"+path, nil)

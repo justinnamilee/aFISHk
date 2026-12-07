@@ -16,14 +16,14 @@ import (
 )
 
 type Controller struct {
-	Windows                WindowSource
-	Capture                Capturer
-	Input                  Input
-	Class, Title, CacheDir string
-	FishKey, LureKey       string
-	Executable             string
-	mu                     sync.Mutex
-	lastInput              time.Time
+	Windows                   WindowSource
+	Capture                   Capturer
+	Input                     Input
+	Class, Title, CacheDir    string
+	FishKey, LureKey, FoodKey string
+	Executable                string
+	mu                        sync.Mutex
+	lastInput                 time.Time
 }
 
 func (c *Controller) Target(ctx context.Context) (Window, error) {
@@ -49,6 +49,13 @@ func (c *Controller) Lure(ctx context.Context) error {
 		return errors.New("no lure key configured; set lure_key in config.json")
 	}
 	return c.sendBinding(ctx, c.LureKey)
+}
+
+func (c *Controller) Food(ctx context.Context) error {
+	if c.FoodKey == "" {
+		return errors.New("no food key configured; set food_key in config.json")
+	}
+	return c.sendBinding(ctx, c.FoodKey)
 }
 
 func (c *Controller) sendBinding(ctx context.Context, binding string) error {

@@ -49,7 +49,7 @@ required on linux as well).
 4. Click **Identify WoW**, then focus the game within five seconds. Return to
    setup.
 5. Choose your desktop LAN/VPN address, connectable URL, and IPv4 audio.
-6. Configure your fishing and lure keys (lure is optional), and save settings.
+6. Set your fishing key, optionally assign Lure and Food, and save your settings.
 7. Copy the generated browser password, then click **Finish setup**. The companion
    starts. Scan the QR code or open the displayed address on your phone, then sign
    in with that password.
@@ -126,7 +126,7 @@ Both linux installation methods use the same browser setup:
 1. Click **Identify WoW**, then focus the game within five seconds. Return to
    setup.
 2. Choose your desktop LAN/VPN address, connectable URL, and IPv4 audio.
-3. Configure your fishing and lure keys (lure is optional), and save settings.
+3. Set your fishing key, optionally assign Lure and Food, and save your settings.
 4. Copy the generated browser password, then click **Finish setup**. The companion
    starts. Scan the QR code or open the displayed address on your phone, then sign
    in with that password.
@@ -184,9 +184,7 @@ In browser setup, click **Record fishing key** and press your in-game binding, o
 type it (for example, `Ctrl+Shift+4`). Letters, digits, F1–F12, punctuation,
 navigation and numpad keys are supported. Existing configurations use **F**.
 
-**Add lure** sends the optional **Lure key** you record in the same setup screen.
-Leaving it blank makes the button log an error when tapped. To set it later,
-edit `config.json` (for example, `"lure_key": "Shift+2"`) and restart aFISHk.
+Optionally configure the **Lure**, and **Food** bindings as well at this point.
 
 ### Port requirements
 
@@ -236,7 +234,7 @@ Audio defaults to the same LAN IP. Change its UDP port range only in
 `config.json` using `udp_min` and `udp_max`, then restart aFISHk.
 Your phone needs a direct UDP route for audio even when the web page uses an HTTP reverse proxy.
 
-Open your configured browser URL. Tap **Listen to desktop**; if autoplay is blocked, tap Play in the
+Open your configured browser URL. Tap **Start audio**; if autoplay is blocked, tap Play in the
 audio player. Keep the page in the foreground. Tap the fishing button to cast,
 listen for a bite, then tap to reel.
 

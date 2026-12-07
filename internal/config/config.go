@@ -18,6 +18,7 @@ import (
 type Config struct {
 	TrustedProxies          []string `json:"trusted_proxies"`
 	LureKey                 string   `json:"lure_key,omitempty"`
+	FoodKey                 string   `json:"food_key,omitempty"`
 	FishKey                 string   `json:"fish_key"`
 	GameExecutable          string   `json:"game_executable,omitempty"`
 	Listen                  string   `json:"listen"`
@@ -118,6 +119,11 @@ func (c Config) Validate() error {
 	if c.LureKey != "" {
 		if _, err := keybind.Parse(c.LureKey); err != nil {
 			return fmt.Errorf("lure_key: %w", err)
+		}
+	}
+	if c.FoodKey != "" {
+		if _, err := keybind.Parse(c.FoodKey); err != nil {
+			return fmt.Errorf("food_key: %w", err)
 		}
 	}
 	return validatePlatform(c)

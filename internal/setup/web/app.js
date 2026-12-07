@@ -89,6 +89,7 @@ $('settings').addEventListener('submit', async (event) => {
   try {
     const data = await request('/api/save', {
       lure_key: $('lure_key').value,
+      food_key: $('food_key').value,
       fish_key: $('fish_key').value,
       listen: `${$('ip').value}:${$('port').value}`,
       origin: $('origin').value,
@@ -161,7 +162,16 @@ $('finish').addEventListener('click', async () => {
         $('ip').value = settings.listen.slice(0, split);
         $('port').value = settings.listen.slice(split + 1);
         addressChanged();
-        for (const field of ['origin', 'audio_ip', 'fish_key', 'lure_key', 'tls', 'cert', 'key']) {
+        for (const field of [
+          'origin',
+          'audio_ip',
+          'fish_key',
+          'lure_key',
+          'food_key',
+          'tls',
+          'cert',
+          'key',
+        ]) {
           if (settings[field]) $(field).value = settings[field];
         }
       }

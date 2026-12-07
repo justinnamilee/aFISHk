@@ -1,6 +1,7 @@
 {
   "trusted_proxies": ["0.0.0.0/0"],
   "lure_key": "",
+  "food_key": "",
   "fish_key": "F",
   "listen": "127.0.0.1:8787",
   "public_origin": "",

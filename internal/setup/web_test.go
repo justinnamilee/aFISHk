@@ -61,7 +61,7 @@ func TestWizardRejectsCrossOriginAndRebinding(t *testing.T) {
 }
 func TestWizardSavesVerifiedTargetAndNeverOverwrites(t *testing.T) {
 	w := testWizard(t)
-	body := `{"fish_key":"Ctrl+Shift+4","lure_key":"Ctrl+8","listen":"192.168.1.10:8787","origin":"http://192.168.1.10:8787","audio_ip":"192.168.1.10","pulse_source":"@DEFAULT_MONITOR@","tls":"no"}`
+	body := `{"fish_key":"Ctrl+Shift+4","lure_key":"Ctrl+8","food_key":"Shift+3","listen":"192.168.1.10:8787","origin":"http://192.168.1.10:8787","audio_ip":"192.168.1.10","pulse_source":"@DEFAULT_MONITOR@","tls":"no"}`
 	out := httptest.NewRecorder()
 	w.handler().ServeHTTP(out, wizardRequest(w, "POST", "/api/save", body))
 	if out.Code != 200 {
@@ -92,6 +92,9 @@ func TestWizardSavesVerifiedTargetAndNeverOverwrites(t *testing.T) {
 	c, err := config.Load(w.path)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if c.FoodKey != "Shift+3" {
+		t.Fatal("food binding was not saved")
 	}
 	if c.LureKey != "Ctrl+8" {
 		t.Fatal("lure binding was not saved")
