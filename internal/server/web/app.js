@@ -62,6 +62,7 @@ function showConnection(message, error = false) {
 }
 function controls() {
   $('lure').disabled = !connected || busy;
+  $('food').disabled = !connected || busy;
   $('fish').disabled = !connected || busy;
   $('capture').disabled = !connected || busy;
   $('audio-start').disabled = !connected || !!pc || audioBusy;
@@ -212,6 +213,7 @@ async function startAudio() {
 }
 $('fish').addEventListener('click', () => action('/api/fish'));
 $('lure').addEventListener('click', () => action('/api/lure'));
+$('food').addEventListener('click', () => action('/api/food'));
 $('capture').addEventListener('click', () => action('/api/screenshot'));
 $('audio-start').addEventListener('click', startAudio);
 $('audio-stop').addEventListener('click', () => stopAudio());

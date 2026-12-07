@@ -161,9 +161,17 @@ button:active:enabled {
 }
 .capture-tools {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: inherit;
   grid-column: span 2;
+}
+.capture-tools button {
+  padding-inline: 2px;
+}
+@media (max-width: 360px) {
+  .capture-tools button {
+    font-size: 0.875rem;
+  }
 }
 audio {
   display: block;
