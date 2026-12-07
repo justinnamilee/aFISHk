@@ -4,7 +4,7 @@ go 1.25.0
 
 require (
 	github.com/godbus/dbus/v5 v5.2.4
-	github.com/pion/transport/v5 v5.1.5
+	github.com/pion/transport/v5 v5.1.6
 	github.com/pion/webrtc/v4 v4.2.29
 	golang.org/x/sys v0.41.0
 	rsc.io/qr v0.2.0
